@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Javis Vision</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: white; background: black; overflow-x: hidden; }
+    #bgCanvas { position: fixed; top: 0; left: 0; z-index: -1; }
+    .container { max-width: 900px; margin: auto; padding: 2rem; text-align: center; }
+    .glow { color: #00eaff; text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff; }
+    .tagline { font-size: 1.2rem; margin-bottom: 2rem; }
+    h2 { margin: 1.5rem 0 1rem; border-bottom: 2px solid #00eaff; display: inline-block; padding-bottom: 0.3rem; }
+    h2 a { color: inherit; text-decoration: none; }
+    .about p { margin-bottom: 2rem; }
+    .features .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .feature { background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; }
+    .cta {
+      display: inline-block;
+      background: #00eaff; color: black; border: none;
+      padding: 0.7rem 1.5rem; font-size: 1rem; border-radius: 5px; cursor: pointer;
+      text-decoration: none;
+    }
+    .waitlist input {
+      padding: 0.7rem; border-radius: 5px; border: none; margin-right: 0.5rem; width: 250px;
+    }
+    footer { margin-top: 2rem; font-size: 0.8rem; opacity: 0.7; }
+    /* Buying page styles */
+    .product {
+      background: rgba(255,255,255,0.05);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-top: 2rem;
+    }
+    .product img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    .price { font-size: 2rem; margin: 1rem 0; color: #00eaff; }
+    /* Hide pages */
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Main Page -->
+  <div id="mainPage" class="page active">
+    <div class="container">
+      <header>
+        <h1 class="glow">Javis Vision</h1>
+        <p class="tagline">See the world. Smarter.</p>
+      </header>
+
+      <section class="about">
+        <h2>About</h2>
+        <p>Javis Vision is a revolutionary smart glasses concept powered by AI. Designed to enhance your perception, assist your daily life, and connect you to the world in real time.</p>
+      </section>
+
+      <section class="features">
+        <h2>Features</h2>
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Color Detection</h3>
+            <p>Helps users with color blindness by identifying and correcting colors in real time.</p>
+          </div>
+          <div class="feature">
+            <h3>Live Translation</h3>
+            <p>Translates spoken language instantly, making global communication effortless.</p>
+          </div>
+          <div class="feature">
+            <h3>Navigation</h3>
+            <p>AR overlays guide you through streets, buildings, and even indoor spaces.</p>
+          </div>
+          <div class="feature">
+            <h3>Smart Alerts</h3>
+            <p>Get reminders, messages, and notifications right in your field of view.</p>
+          </div>
+        </div>
+        <a class="cta" href="https://enchroma.com/pages/test" target="_blank" rel="noopener noreferrer">Color Blind Test</a>
+      </section>
+
+      <section class="waitlist">
+        <h2 class="glow">
+          <a href="https://enchroma.com/pages/test" target="_blank" rel="noopener noreferrer">Log In</a>
+        </h2>
+        <input type="email" placeholder="Enter your email"/>
+        <button class="cta" onclick="showPage('buyPage')">Sign Up</button>
+      </section>
+
+      <footer>
+        <p>© 2023, Javis Vision. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Buying Page -->
+  <div id="buyPage" class="page">
+    <div class="container">
+      <h1 class="glow">Buy Javis Vision</h1>
+      <p>Experience the future of smart glasses today.</p>
+
+      <div class="product">
+        <!-- Always-visible placeholder image -->
+        <img src="https://via.placeholder.com/600x300.png?text=Smart+Glasses+Example" alt="Example Smart Glasses">
+        <h2>Javis Vision Smart Glasses</h2>
+        <p>Enhanced perception, real-time AI assistance, and seamless connectivity.</p>
+        <div class="price">$299</div>
+        <a class="cta" href="#">Proceed to Payment</a>
+      </div>
+
+      <footer>
+        <p>© 2023, Javis Vision. All rights reserved.</p>
+        <br>
+        <button class="cta" onclick="showPage('mainPage')">Back</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Page switching
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Background animation
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+    const numDots = 100;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < numDots; i++) {
+      dots.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+        opacity: Math.random(),
+        fade: Math.random() * 0.02 + 0.005
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dots.forEach(dot => {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(0, 234, 255, ${dot.opacity})`;
+        ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        dot.x += dot.dx;
+        dot.y += dot.dy;
+
+        if (dot.x < 0 || dot.x > canvas.width) dot.dx *= -1;
+        if (dot.y < 0 || dot.y > canvas.height) dot.dy *= -1;
+
+        dot.opacity += dot.fade;
+        if (dot.opacity <= 0 || dot.opacity >= 1) dot.fade *= -1;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
